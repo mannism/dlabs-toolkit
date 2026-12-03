@@ -1,21 +1,24 @@
 name: CI
 
 on:
+  # Branch pushes are covered by their PR run;
+  # main keeps its post-merge run.
   push:
-    branches: [main, 'feat/**', 'fix/**', 'chore/**', 'refactor/**']
+    branches: [main]
   pull_request:
     branches: [main]
 
 concurrency:
-  # Cancel in-progress CI runs on the same branch/PR when a new push arrives.
-  # This avoids queuing redundant runs on rapid pushes.
+  # Cancel in-progress CI runs on the same PR when a new push arrives.
+  # Only superseded PR runs are cancelled; a main run always finishes.
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
     name: Typecheck / Lint / Build / Test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -94,6 +97,7 @@ jobs:
   audit:
     name: Security Audit
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # Run audit independently so a failing typecheck doesn't mask a CVE.
     # Both jobs must pass for the PR to be mergeable.
 
