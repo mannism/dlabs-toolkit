@@ -259,13 +259,17 @@ describe('computeCost — Gemini long-context branching', () => {
     expect(cost.cacheRead).toBeCloseTo(0.02, 5);
   });
 
-  it('gemini-2.5-pro: long-context tier applies', () => {
+  it('gemini-2.5-pro: shut down 2026-12-01, bills at gemini-3.8-flash rates with no long-context step', () => {
     const usage = basicUsage(300_000, 100_000);
     const cost = computeCost({ usage, provider: 'gemini', model: 'gemini-2.5-pro' });
 
-    // Long-context: Input $2.50/1M, Output $15.00/1M
-    expect(cost.input).toBeCloseTo(0.75, 5);
-    expect(cost.output).toBeCloseTo(1.5, 5);
+    // Routed to gemini-3.8-flash since 2026-12-01: Input $0.75/1M, Output $3.75/1M.
+    // The longContext* fields equal the base rates, so >200K input changes nothing.
+    expect(cost.input).toBeCloseTo(0.225, 5);
+    expect(cost.output).toBeCloseTo(0.375, 5);
+    expect(DEFAULT_PRICING_TABLE.gemini['gemini-2.5-pro']?.deprecatedAliasFor).toBe(
+      'gemini-3.8-flash'
+    );
   });
 
   it('gemini-2.5-flash: flat pricing regardless of input size', () => {
@@ -635,7 +639,8 @@ describe('DEFAULT_PRICING_TABLE integrity', () => {
 
   it('Gemini long-context models have paired threshold + rate fields', () => {
     const { gemini } = DEFAULT_PRICING_TABLE;
-    const tieredModels = ['gemini-3.1-pro-preview', 'gemini-2.5-pro'];
+    // gemini-2.5-pro left this list 2026-12-14: it now bills flat at gemini-3.8-flash rates.
+    const tieredModels = ['gemini-3.1-pro-preview'];
     for (const model of tieredModels) {
       const record = gemini[model];
       expect(record?.longContextThreshold, `${model} missing longContextThreshold`).toBeDefined();
@@ -987,7 +992,7 @@ describe('computeCost — new model rows (2026-07-25 drift-check reconciliation)
     expect(cost.isPartial).toBe(false);
   });
 
-  it('gpt-5.6-sol: resolves and totals $24.00 for 1M in + 1M out, isPartial (invisible reasoning) — corrected 2026-09-05, was 5.00/30.00', () => {
+  it('gpt-5.6-sol: standard 5.00/30.00 since 2026-12-01 (promo 4.00/20.00 ended 2026-11-30), isPartial (invisible reasoning)', () => {
     // 100K each (under the 272K long-context threshold added 2026-10-04); 1M would bill 2x/1.5x.
     const cost = computeCost({
       usage: basicUsage(100_000, 100_000),
@@ -995,13 +1000,12 @@ describe('computeCost — new model rows (2026-07-25 drift-check reconciliation)
       model: 'gpt-5.6-sol',
     });
 
-    // Input: 0.1M × $4.00 = $0.40, Output: 0.1M × $20.00 = $2.00
-    // Corrected from stale 5.00/30.00 (secondary-aggregator sourcing); confirmed against
-    // developers.openai.com/api/docs/pricing and cross-checked against gpt-6-astra
-    // being exactly 2.5x this rate.
-    expect(cost.input).toBeCloseTo(0.4, 5);
-    expect(cost.output).toBeCloseTo(2.0, 5);
-    expect(round(cost.total)).toBe(2.4);
+    // Input: 0.1M × $5.00 = $0.50, Output: 0.1M × $30.00 = $3.00
+    // 4.00/20.00 was a promotional rate that ended 2026-11-30; 5.00/30.00 is the standard
+    // rate on developers.openai.com/api/docs/pricing (price book ledger, 2026-12-14).
+    expect(cost.input).toBeCloseTo(0.5, 5);
+    expect(cost.output).toBeCloseTo(3.0, 5);
+    expect(round(cost.total)).toBe(3.5);
     expect(cost.isPartial).toBe(true); // hasInvisibleReasoningTokens
   });
 
@@ -1379,7 +1383,7 @@ describe('computeCost — OpenAI >272K long-context surcharge (2026-10-04)', () 
   it.each([
     ['gpt-6.1-sol', 4.0, 15.0],
     ['gpt-6-luna', 0.2, 0.75],
-    ['gpt-5.6-sol', 8.0, 30.0],
+    ['gpt-5.6-sol', 10.0, 45.0],
     ['gpt-5.6-terra', 4.0, 18.0],
     ['gpt-5.6-luna', 0.4, 1.8],
     ['gpt-5.5', 10.0, 45.0],
@@ -1411,15 +1415,15 @@ describe('computeCost — 2026-11-02 refresh', () => {
     expect(cost.isPartial).toBe(false);
   });
 
-  it('gemini-4-argon: resolves at the introductory $2 / $10 / $0.10 rate (no long-context tier)', () => {
+  it('gemini-4-argon: standard $4 / $20 / $0.20 since 2026-12-01 (no long-context tier)', () => {
     const cost = computeCost({
       usage: basicUsage(1_000_000, 1_000_000, { cacheReadTokens: 1_000_000 }),
       provider: 'gemini',
       model: 'gemini-4-argon',
     });
-    expect(cost.input).toBeCloseTo(2.0, 5);
-    expect(cost.output).toBeCloseTo(10.0, 5);
-    expect(cost.cacheRead).toBeCloseTo(0.1, 5);
+    expect(cost.input).toBeCloseTo(4.0, 5);
+    expect(cost.output).toBeCloseTo(20.0, 5);
+    expect(cost.cacheRead).toBeCloseTo(0.2, 5);
     expect(cost.isPartial).toBe(false);
     expect(DEFAULT_PRICING_TABLE.gemini['gemini-4-argon']?.notes).toContain('2026-12-01');
   });
@@ -1468,15 +1472,15 @@ describe('computeCost — 2026-11-14 refresh', () => {
     expect(cost.isPartial).toBe(false);
   });
 
-  it('gemini-4-carbon: introductory $2 / $10 / $0.10 with the 2026-12-01 step-up noted', () => {
+  it('gemini-4-carbon: standard $4 / $20 / $0.20 since the 2026-12-01 step-up', () => {
     const cost = computeCost({
       usage: basicUsage(1_000_000, 1_000_000, { cacheReadTokens: 1_000_000 }),
       provider: 'gemini',
       model: 'gemini-4-carbon',
     });
-    expect(cost.input).toBeCloseTo(2.0, 5);
-    expect(cost.output).toBeCloseTo(10.0, 5);
-    expect(cost.cacheRead).toBeCloseTo(0.1, 5);
+    expect(cost.input).toBeCloseTo(4.0, 5);
+    expect(cost.output).toBeCloseTo(20.0, 5);
+    expect(cost.cacheRead).toBeCloseTo(0.2, 5);
     expect(DEFAULT_PRICING_TABLE.gemini['gemini-4-carbon']?.notes).toContain('2026-12-01');
   });
 
@@ -1591,8 +1595,40 @@ describe('computeCost — 2026-11-19 refresh (OpenAI GPT-6.2)', () => {
     expect(short.output).toBeCloseTo(0.1 * outRate, 5);
   });
 
-  it('gpt-5.6-sol keeps its promo rate before 2026-12-01 and notes the 2026-11-30 end', () => {
-    expect(DEFAULT_PRICING_TABLE.openai['gpt-5.6-sol']?.inputPer1M).toBe(4);
+  it('gpt-5.6-sol is at its standard rate after the promo and notes the 2026-11-30 end', () => {
+    expect(DEFAULT_PRICING_TABLE.openai['gpt-5.6-sol']?.inputPer1M).toBe(5);
     expect(DEFAULT_PRICING_TABLE.openai['gpt-5.6-sol']?.notes).toContain('2026-11-30');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 2026-12-14 sync to the price book ledger: new rows and the o1-mini correction
+// ---------------------------------------------------------------------------
+
+describe('computeCost — 2026-12-14 price book sync', () => {
+  it.each([
+    ['openai', 'gpt-6.3-astra', 8, 40],
+    ['openai', 'gpt-5.6-cyber', 12.5, 75],
+    ['openai', 'gpt-5.5-cyber-preview', 12.5, 75],
+    ['openai', 'gpt-rosalind-research', 5, 25],
+    ['openai', 'gpt-rosalind-discovery', 5, 25],
+    ['openai', 'gpt-6-astra-law', 10, 50],
+    ['openai', 'o1-mini', 1.1, 4.4],
+    ['gemini', 'gemini-4-neon', 3, 15],
+  ] as const)('%s %s resolves at $%d in / $%d out per 1M', (provider, model, inRate, outRate) => {
+    // 100K prompt tokens stays under every long-context threshold → standard rates
+    const cost = computeCost({ usage: basicUsage(100_000, 100_000), provider, model });
+    expect(cost.input).toBeCloseTo(0.1 * inRate, 5);
+    expect(cost.output).toBeCloseTo(0.1 * outRate, 5);
+  });
+
+  it('gpt-6.3-astra: 1M in + 1M out bills at long-context rates 16 / 60', () => {
+    const cost = computeCost({
+      usage: basicUsage(1_000_000, 1_000_000),
+      provider: 'openai',
+      model: 'gpt-6.3-astra',
+    });
+    expect(cost.input).toBeCloseTo(16, 5);
+    expect(cost.output).toBeCloseTo(60, 5);
   });
 });
