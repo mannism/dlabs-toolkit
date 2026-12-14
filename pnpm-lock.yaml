@@ -147,8 +147,8 @@ importers:
   packages/notion:
     dependencies:
       '@notionhq/client':
-        specifier: ^5.32.0
-        version: 5.32.0
+        specifier: ^5.35.0
+        version: 5.35.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -240,8 +240,8 @@ importers:
         specifier: ^3.3.1
         version: 3.3.1
       '@slack/web-api':
-        specifier: ^8.5.0
-        version: 8.5.0
+        specifier: ^8.7.0
+        version: 8.7.0
     devDependencies:
       '@diabolicallabs/rate-limiter':
         specifier: workspace:*
@@ -757,8 +757,8 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@notionhq/client@5.32.0':
-    resolution: {integrity: sha512-LyZvKSiynL3Kh8d3iBaRkrvZc7hnYoMHSi53av4tKprLX89tCKdfvnvKsX4Vc+Lu2GyecBqMU0m7LEr6gLlMCA==}
+  '@notionhq/client@5.35.0':
+    resolution: {integrity: sha512-9Kna/zbrN6F3cL7+JNd22klVvnmZMFnQj2qN1MgWVs8cIwVDN04cU4lrbknsTevYMcBCotEQ1mK3xJYPIXdaDw==}
     engines: {node: '>=22'}
 
   '@open-draft/until@3.0.1':
@@ -1011,8 +1011,8 @@ packages:
     resolution: {integrity: sha512-F4JJd1SY5Nro1O6O4izMrBv0/IOpr+a8GGewr23tnP8zO1t9mWFLBjpNPv6nxuxhhw4JVRM9CPltBnLkZj7Ucw==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
-  '@slack/web-api@8.5.0':
-    resolution: {integrity: sha512-mbqNGN/geNqV4j0VB8pq/HR5RA2KpvwPxuSe3Y0VZtel9b419hZNeIyEx4aluuIaxXSEhEZiFnp0QniBsk8/SA==}
+  '@slack/web-api@8.7.0':
+    resolution: {integrity: sha512-4hEPkzPsErKsr5XC4iJW2OURhSDLCvyGrONHk0C4559j4m7ar9a69IZLLgmAHA7SB1NOFQkXKarjMoaE4JA7rw==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
   '@stablelib/base64@1.0.1':
@@ -2739,7 +2739,7 @@ snapshots:
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
-  '@notionhq/client@5.32.0': {}
+  '@notionhq/client@5.35.0': {}
 
   '@open-draft/until@3.0.1': {}
 
@@ -2885,7 +2885,7 @@ snapshots:
 
   '@slack/types@3.3.1': {}
 
-  '@slack/web-api@8.5.0':
+  '@slack/web-api@8.7.0':
     dependencies:
       '@slack/logger': 5.0.0
       '@slack/types': 3.3.1
