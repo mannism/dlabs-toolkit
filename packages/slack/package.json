@@ -39,7 +39,7 @@
   "dependencies": {
     "@diabolicallabs/notifier-core": "workspace:*",
     "@slack/types": "^3.3.1",
-    "@slack/web-api": "^8.5.0"
+    "@slack/web-api": "^8.7.0"
   },
   "peerDependencies": {
     "@diabolicallabs/rate-limiter": "^1.0.0"
@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@diabolicallabs/rate-limiter": "workspace:*",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "tsup": "^9.0.0",
     "vitest": "^5.1.2"
