@@ -19,7 +19,7 @@
 import type { PricingTable } from './types.js';
 
 export const DEFAULT_PRICING_TABLE: PricingTable = {
-  versionedAt: '2026-11-19',
+  versionedAt: '2026-12-14',
 
   anthropic: {
     'claude-fable-5': {
@@ -27,9 +27,11 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWrite1hPer1M: 20,
       cacheWritePer1M: 12.5,
       inputPer1M: 10,
+      notes:
+        'Active; Anthropic retirement not sooner than 2027-06-09 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 50,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-fable-5-1': {
       cacheReadPer1M: 0.25,
@@ -37,10 +39,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 12.5,
       inputPer1M: 10,
       notes:
-        "Cache reads priced at 0.025x base input (not the standard 0.1x multiplier every other Claude model uses) — this is Anthropic's documented rate, not an error. Do not 'correct' cacheReadPer1M toward inputPer1M * 0.1.",
+        "Cache reads priced at 0.025x base input (not the standard 0.1x multiplier every other Claude model uses) — this is Anthropic's documented rate, not an error. Do not 'correct' cacheReadPer1M toward inputPer1M * 0.1. Active; Anthropic retirement not sooner than 2027-09-01 (a floor, not a notice; deprecations page 2026-12-14).",
       outputPer1M: 50,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-fable-5-2': {
       cacheReadPer1M: 0.2,
@@ -51,7 +53,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Active, GA on the Claude API (created 2026-11-09); 1M context, 128K max output; retirement not sooner than 2027-11-09. Cache reads priced at 0.025x base input (not the standard 0.1x). Succeeds claude-fable-5-1. Fast mode is priced separately at $16/$80 and is not modeled.',
       outputPer1M: 40,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
     },
     'claude-haiku-3': {
       cacheReadPer1M: 0.03,
@@ -81,10 +83,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 1.25,
       inputPer1M: 1,
       notes:
-        'Active; Anthropic retirement not sooner than 2026-10-15 (a floor, not a notice; that date has passed with no retirement notice as of 2026-11-14). Re-check monthly.',
+        'Active; Anthropic retirement not sooner than 2026-10-15 (a floor, not a notice; that date has passed and the deprecations page still shows Active with no retirement notice as of 2026-12-14). Re-check monthly.',
       outputPer1M: 5,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-haiku-4-5-20251001': {
       cacheReadPer1M: 0.1,
@@ -92,10 +94,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 1.25,
       inputPer1M: 1,
       notes:
-        'Active; Anthropic retirement not sooner than 2026-10-15 (a floor, not a notice). Re-check monthly.',
+        'Active; Anthropic retirement not sooner than 2026-10-15 (a floor, not a notice; that date has passed and the deprecations page still shows Active with no retirement notice as of 2026-12-14). Re-check monthly.',
       outputPer1M: 5,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-haiku-5-5': {
       cacheReadPer1M: 0.01,
@@ -112,17 +114,18 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Active; retirement not sooner than 2027-10-07. Tiered by prompt length at 100K tokens (input + cache read + cache write count toward the threshold): base rates are the <=100K tier; prompts over 100K bill at $0.50 in / $2.50 out / $0.05 cache read / $0.625 5m write / $1 1h write via the longContext* fields.',
       outputPer1M: 0.5,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-mythos-5': {
       cacheReadPer1M: 1,
       cacheWrite1hPer1M: 20,
       cacheWritePer1M: 12.5,
       inputPer1M: 10,
-      notes: 'Glasswing-only niche model — same pricing tier as claude-fable-5.',
+      notes:
+        'Glasswing-only niche model — same pricing tier as claude-fable-5. Active; Anthropic retirement not sooner than 2027-06-09 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 50,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-mythos-5-1': {
       cacheReadPer1M: 0.25,
@@ -130,10 +133,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 12.5,
       inputPer1M: 10,
       notes:
-        'Project Glasswing limited-availability model — same pricing tier as claude-fable-5-1, including the 0.025x cache-read multiplier.',
+        'Project Glasswing limited-availability model — same pricing tier as claude-fable-5-1, including the 0.025x cache-read multiplier. Active; Anthropic retirement not sooner than 2027-09-01 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 50,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-mythos-5-2': {
       cacheReadPer1M: 0.2,
@@ -144,7 +147,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Limited availability (Cyber Verification Program orgs only); not listed on our key. Same rates as claude-fable-5-2. Cache reads priced at 0.025x base input. Retirement not sooner than 2027-11-09.',
       outputPer1M: 40,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4': {
       cacheReadPer1M: 1.5,
@@ -155,7 +158,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         "Retired from Anthropic's first-party API 2026-06-15 (API ID claude-opus-4-20250514; replacement claude-opus-4-8). Rate retained for historical cost calculations only.",
       outputPer1M: 75,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4-1': {
       cacheReadPer1M: 1.5,
@@ -166,7 +169,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         "Retired from Anthropic's first-party API 2026-08-05 (API ID claude-opus-4-1-20250805; replacement claude-opus-4-8). Rate retained for historical cost calculations and Bedrock / Google-managed Vertex use.",
       outputPer1M: 75,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4-5': {
       cacheReadPer1M: 0.5,
@@ -174,10 +177,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 6.25,
       inputPer1M: 5,
       notes:
-        'Active; Anthropic retirement not before 2026-11-24. Live API ID is claude-opus-4-5-20251101.',
+        'Deprecated by Anthropic 2026-11-23; retires 2027-01-22 (replacement claude-opus-5-5). Live API ID is claude-opus-4-5-20251101. Price unchanged.',
       outputPer1M: 25,
-      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4-5-20251101': {
       cacheReadPer1M: 0.5,
@@ -185,46 +188,54 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 6.25,
       inputPer1M: 5,
       notes:
-        'Live dated API ID for claude-opus-4-5 (200K context, 64K max output). Active; Anthropic retirement not sooner than 2026-11-24 (a floor, not a notice). Re-check weekly until a notice appears.',
+        'Live dated API ID for claude-opus-4-5 (200K context, 64K max output). Deprecated by Anthropic 2026-11-23; retires 2027-01-22 (replacement claude-opus-5-5). Price unchanged.',
       outputPer1M: 25,
-      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-14',
+      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4-6': {
       cacheReadPer1M: 0.5,
       cacheWrite1hPer1M: 10,
       cacheWritePer1M: 6.25,
       inputPer1M: 5,
+      notes:
+        'Active; Anthropic retirement not sooner than 2027-02-05 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 25,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4-7': {
       cacheReadPer1M: 0.5,
       cacheWrite1hPer1M: 10,
       cacheWritePer1M: 6.25,
       inputPer1M: 5,
+      notes:
+        'Active; Anthropic retirement not sooner than 2027-04-16 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 25,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-4-8': {
       cacheReadPer1M: 0.5,
       cacheWrite1hPer1M: 10,
       cacheWritePer1M: 6.25,
       inputPer1M: 5,
+      notes:
+        'Active; Anthropic retirement not sooner than 2027-05-28 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 25,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-5': {
       cacheReadPer1M: 0.5,
       cacheWrite1hPer1M: 10,
       cacheWritePer1M: 6.25,
       inputPer1M: 5,
+      notes:
+        'Active; Anthropic retirement not sooner than 2027-07-24 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 25,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-opus-5-5': {
       cacheReadPer1M: 0.2,
@@ -232,10 +243,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 5,
       inputPer1M: 4,
       notes:
-        "Cache reads priced at 0.05x base input (not the standard 0.1x multiplier) - Anthropic's documented rate, not an error. Do not 'correct' cacheReadPer1M toward inputPer1M * 0.1.",
+        "Cache reads priced at 0.05x base input (not the standard 0.1x multiplier) - Anthropic's documented rate, not an error. Do not 'correct' cacheReadPer1M toward inputPer1M * 0.1. Active; Anthropic retirement not sooner than 2027-09-22 (a floor, not a notice; deprecations page 2026-12-14).",
       outputPer1M: 20,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-sonnet-4': {
       cacheReadPer1M: 0.3,
@@ -246,7 +257,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         "Retired from Anthropic's first-party API 2026-06-15 (API ID claude-sonnet-4-20250514; replacement claude-sonnet-5-5). Rate retained for historical cost calculations only.",
       outputPer1M: 15,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-sonnet-4-5': {
       cacheReadPer1M: 0.3,
@@ -254,10 +265,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 3.75,
       inputPer1M: 3,
       notes:
-        'Deprecated by Anthropic 2026-09-30, retires 2026-11-30 (replacement claude-sonnet-5-5). Price unchanged; do not delete this key.',
+        "Retired from Anthropic's first-party API 2026-11-30 (deprecated 2026-09-30; replacement claude-sonnet-5-5). Rate unchanged and retained for historical cost calculations; do not delete this key.",
       outputPer1M: 15,
-      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+      verifiedAt: '2026-12-14',
     },
     'claude-sonnet-4-5-20250929': {
       cacheReadPer1M: 0.3,
@@ -265,19 +276,21 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 3.75,
       inputPer1M: 3,
       notes:
-        'Deprecated by Anthropic 2026-09-30, retires 2026-11-30 (replacement claude-sonnet-5-5). Price unchanged; do not delete this key.',
+        "Retired from Anthropic's first-party API 2026-11-30 (deprecated 2026-09-30; replacement claude-sonnet-5-5). Rate unchanged and retained for historical cost calculations; do not delete this key.",
       outputPer1M: 15,
-      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+      verifiedAt: '2026-12-14',
     },
     'claude-sonnet-4-6': {
       cacheReadPer1M: 0.3,
       cacheWrite1hPer1M: 6,
       cacheWritePer1M: 3.75,
       inputPer1M: 3,
+      notes:
+        'Active; Anthropic retirement not sooner than 2027-02-17 (a floor, not a notice; deprecations page 2026-12-14).',
       outputPer1M: 15,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-sonnet-5': {
       cacheReadPer1M: 0.2,
@@ -285,10 +298,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 2.5,
       inputPer1M: 2,
       notes:
-        "Permanent rate — Anthropic cancelled the planned 2026-08-31 increase to $3/$15 and made the $2/$10 rate standard. Do not 'correct' this back to $3/$15.",
+        "Permanent rate — Anthropic cancelled the planned 2026-08-31 increase to $3/$15 and made the $2/$10 rate standard. Do not 'correct' this back to $3/$15. Active; Anthropic retirement not sooner than 2027-06-30 (a floor, not a notice; deprecations page 2026-12-14).",
       outputPer1M: 10,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'claude-sonnet-5-5': {
       cacheReadPer1M: 0.1,
@@ -296,10 +309,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheWritePer1M: 2.5,
       inputPer1M: 2,
       notes:
-        "Cache reads priced at 0.05x base input ($0.10/MTok; not the standard 0.1x multiplier) - Anthropic's documented rate, same multiplier as claude-opus-5-5. Do not 'correct' cacheReadPer1M toward inputPer1M * 0.1. Contrast claude-sonnet-5 (standard 0.1x = $0.20).",
+        "Cache reads priced at 0.05x base input ($0.10/MTok; not the standard 0.1x multiplier) - Anthropic's documented rate, same multiplier as claude-opus-5-5. Do not 'correct' cacheReadPer1M toward inputPer1M * 0.1. Contrast claude-sonnet-5 (standard 0.1x = $0.20). Active; Anthropic retirement not sooner than 2027-09-28 (a floor, not a notice; deprecations page 2026-12-14).",
       outputPer1M: 10,
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
   },
 
@@ -311,7 +324,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Rolling ChatGPT alias listed on the OpenAI pricing page (checked 2026-11-02); the underlying model changes without notice, so cost is only as accurate as the alias target. Added at Owner request; no fleet consumer found.',
       outputPer1M: 30,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-4.1': {
       cacheReadPer1M: 0.5,
@@ -320,7 +333,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Snapshot gpt-4.1-2025-04-14 deprecated 2026-10-14 (OpenAI deprecations page); shutdown 2027-01-14, replacement gpt-6-luna. Supersedes the 2026-10-04 note that said no deprecation notice exists.',
       outputPer1M: 8,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-4.1-mini': {
       cacheReadPer1M: 0.1,
@@ -329,7 +342,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'GA, snapshot gpt-4.1-mini-2025-04-14, 1,047,576 context / 32,768 max output. Deprecated 2026-10-14 (OpenAI deprecations page); shutdown 2027-01-14, replacement gpt-6-luna.',
       outputPer1M: 1.6,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-4.1-nano': {
       cacheReadPer1M: 0.025,
@@ -344,52 +357,54 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       cacheReadPer1M: 1.25,
       inputPer1M: 2.5,
       notes:
-        'Dated snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20 deprecated 2026-10-14 (OpenAI deprecations page); shutdown 2027-01-14, replacement gpt-6-luna. Whether the bare gpt-4o alias is retired on the same date is inferred, not stated. gpt-4o-2024-05-13 shut down 2026-10-23.',
+        'Deprecated 2026-10-14 (OpenAI deprecations page); shutdown 2027-01-14 for the bare gpt-4o alias and the snapshots gpt-4o-2024-08-06 and gpt-4o-2024-11-20, all listed explicitly as of 2026-12-14; replacement gpt-6-luna. gpt-4o-2024-05-13 shut down 2026-10-23.',
       outputPer1M: 10,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-4o-mini': {
       cacheReadPer1M: 0.075,
       inputPer1M: 0.15,
       notes:
-        'Snapshot gpt-4o-mini-2024-07-18 deprecated 2026-10-14 (OpenAI deprecations page); shutdown 2027-01-14, replacement gpt-6-luna. Whether the bare gpt-4o-mini alias is retired on the same date is inferred, not stated.',
+        'Deprecated 2026-10-14 (OpenAI deprecations page); shutdown 2027-01-14 for the bare gpt-4o-mini alias and the snapshot gpt-4o-mini-2024-07-18, both listed explicitly as of 2026-12-14; replacement gpt-6-luna.',
       outputPer1M: 0.6,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5': {
       cacheReadPer1M: 0.125,
       inputPer1M: 1.25,
-      notes: 'Scheduled shutdown 2026-12-11 (OpenAI deprecations page) - replacement gpt-6.1-sol.',
+      notes:
+        'SHUT DOWN 2026-12-11 (OpenAI model page status; replacement gpt-6.2-sol per the deprecations page). Rate retained for historical cost calculations only.',
       outputPer1M: 10,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5-mini': {
       cacheReadPer1M: 0.025,
       inputPer1M: 0.25,
       notes:
-        'Scheduled shutdown 2026-12-11 (OpenAI deprecations page) - replacement gpt-6.1-terra.',
+        'SHUT DOWN 2026-12-11 (OpenAI model page status; replacement gpt-6.1-terra per the deprecations page). Rate retained for historical cost calculations only.',
       outputPer1M: 2,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5-mini',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5-nano': {
       cacheReadPer1M: 0.005,
       inputPer1M: 0.05,
-      notes: 'Scheduled shutdown 2026-12-11 (OpenAI deprecations page) - replacement gpt-6-luna.',
+      notes:
+        'SHUT DOWN 2026-12-11 (OpenAI model page status; replacement gpt-6-luna per the deprecations page). Rate retained for historical cost calculations only.',
       outputPer1M: 0.4,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5-nano',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5-pro': {
       inputPer1M: 15,
       notes:
-        'Scheduled shutdown 2026-12-11 (OpenAI deprecations page) - replacement gpt-6.1-sol (reasoning.mode: pro).',
+        'SHUT DOWN 2026-12-11 (OpenAI model page status; replacement gpt-6.2-sol per the deprecations page). Rate retained for historical cost calculations only.',
       outputPer1M: 120,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5-pro',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5-search-api': {
       cacheReadPer1M: 0.125,
@@ -398,15 +413,16 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Search-tool model listed on the OpenAI pricing page (checked 2026-11-02). Token rates only; any per-call web search fees are not modeled. Added at Owner request; no fleet consumer found.',
       outputPer1M: 10,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.1': {
       cacheReadPer1M: 0.125,
       inputPer1M: 1.25,
-      notes: 'Scheduled shutdown 2027-04-01 (OpenAI deprecations page) - replacement gpt-6-sol.',
+      notes:
+        'Scheduled shutdown 2027-04-01 (OpenAI deprecations page); replacement gpt-6.2-sol as of 2026-12-14 (the page previously named gpt-6-sol).',
       outputPer1M: 10,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.1-codex-mini': {
       cacheReadPer1M: 0.025,
@@ -414,15 +430,15 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       notes:
         'SHUT DOWN 2026-07-23 (OpenAI deprecations page; replacement gpt-5.6-terra). Rate retained for historical cost calculations only.',
       outputPer1M: 2,
-      sourceUrl: 'https://portkey.ai/models/openai',
-      verifiedAt: '2026-10-04',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.2': {
       cacheReadPer1M: 0.175,
       inputPer1M: 1.75,
       outputPer1M: 14,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.2-codex': {
       cacheReadPer1M: 0.175,
@@ -430,8 +446,8 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       notes:
         'SHUT DOWN 2026-07-23 (OpenAI deprecations page; replacement gpt-5.6-sol). Rate retained for historical cost calculations only.',
       outputPer1M: 14,
-      sourceUrl: 'https://portkey.ai/models/openai',
-      verifiedAt: '2026-10-04',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.2-codex',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.2-pro': {
       inputPer1M: 21,
@@ -439,7 +455,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'cacheReadPer1M removed 2026-10-04: OpenAI publishes no cached-input price for pro models (the earlier 2.1 was an aggregator 0.1x guess).',
       outputPer1M: 168,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.3-chat-latest': {
       cacheReadPer1M: 0.175,
@@ -447,16 +463,17 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       notes:
         'SHUT DOWN 2026-08-10 (OpenAI deprecations page; replacement gpt-5.6-sol). Rate retained for historical cost calculations only.',
       outputPer1M: 14,
-      sourceUrl: 'https://portkey.ai/models/openai',
-      verifiedAt: '2026-10-04',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.3-codex': {
       cacheReadPer1M: 0.175,
       inputPer1M: 1.75,
-      notes: 'Scheduled shutdown 2027-04-01 (OpenAI deprecations page) - replacement gpt-6-sol.',
+      notes:
+        'Scheduled shutdown 2027-04-01 (OpenAI deprecations page); replacement gpt-6.2-sol as of 2026-12-14 (the page previously named gpt-6-sol). Listed in the pricing page specialized table (Codex) at 1.75 / 14.00 / 0.175 on 2026-12-14.',
       outputPer1M: 14,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.4': {
       cacheReadPer1M: 0.25,
@@ -469,14 +486,14 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request.',
       outputPer1M: 15,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.4-mini': {
       cacheReadPer1M: 0.075,
       inputPer1M: 0.75,
       outputPer1M: 4.5,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.4-nano': {
       cacheReadPer1M: 0.02,
@@ -484,7 +501,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       notes: 'Scheduled shutdown 2027-04-01 (OpenAI deprecations page) - replacement gpt-6-luna.',
       outputPer1M: 1.25,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.4-pro': {
       inputPer1M: 30,
@@ -495,7 +512,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request.',
       outputPer1M: 180,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.5': {
       cacheReadPer1M: 0.5,
@@ -508,7 +525,17 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request.',
       outputPer1M: 30,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
+    },
+    'gpt-5.5-cyber-preview': {
+      cacheReadPer1M: 1.25,
+      hasInvisibleReasoningTokens: true,
+      inputPer1M: 12.5,
+      notes:
+        "Specialized preview model (Daybreak trusted access); rates from the pricing page's Specialized Models table, no cache write listed. Deprecated: shutdown 2027-02-01 (OpenAI deprecations page). effective_from is the date first recorded, not the release date.",
+      outputPer1M: 75,
+      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.5-pro': {
       inputPer1M: 30,
@@ -519,7 +546,18 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Long-context tier (above 272K input tokens: 60.00 in / 270.00 out for the full request) is taken from the OpenAI pricing page; it is not stated on the model page and is unconfirmed.',
       outputPer1M: 180,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
+    },
+    'gpt-5.6-cyber': {
+      cacheReadPer1M: 1.25,
+      cacheWritePer1M: 15.625,
+      hasInvisibleReasoningTokens: true,
+      inputPer1M: 12.5,
+      notes:
+        'Specialized model, requires Daybreak trusted access. 272K max input, so no long-context tier is listed on the pricing page. 12h cache write 31.25 not modeled. effective_from is the date first recorded, not the release date. Fast, Ultrafast, Batch and Flex rates are not modeled.',
+      outputPer1M: 75,
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-5.6-cyber',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.6-luna': {
       cacheReadPer1M: 0.02,
@@ -534,22 +572,22 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Budget tier of the GPT-5.6 family (alongside gpt-5.6-sol and gpt-5.6-terra). Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 1.25x input.',
       outputPer1M: 1.2,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.6-sol': {
-      cacheReadPer1M: 0.4,
-      cacheWritePer1M: 5,
+      cacheReadPer1M: 0.5,
+      cacheWritePer1M: 6.25,
       hasInvisibleReasoningTokens: true,
-      inputPer1M: 4,
-      longContextCacheReadPer1M: 0.8,
-      longContextInputPer1M: 8,
-      longContextOutputPer1M: 30,
+      inputPer1M: 5,
+      longContextCacheReadPer1M: 1,
+      longContextInputPer1M: 10,
+      longContextOutputPer1M: 45,
       longContextThreshold: 272000,
       notes:
-        'Corrected 2026-09-05: was 5.00/30.00/0.50 (stale, sourced from a secondary aggregator). Live OpenAI pricing confirms 4.00/20.00/0.40, independently corroborated by gpt-6-astra pricing being exactly 2.5x this rate. Downstream consumers on caret ranges will see reported Sol output costs drop ~33% — this is a correction, not a regression. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 1.25x input. OpenAI pricing page (2026-11-19): rates 4.00/20.00/0.40 (long 8.00/30.00/0.80) re-confirmed; promotional pricing is available until 2026-11-30, the page lists no promotional or post-promo rate separately, so no post-promo rate is published and none is applied. Revisit on 2026-12-01. OpenAI deprecations page (2026-11-19): no deprecation or shutdown notice for this model.',
-      outputPer1M: 20,
+        'Standard price 5.00 / 30.00 / 0.50 cached, cache write 6.25 (30m); long context 10.00 / 45.00 / 1.00 (pricing page and model page, 2026-12-14). The promotional 4.00 / 20.00 / 0.40 was listed as available until 2026-11-30 when read on 2026-11-19, so 2026-12-01 is used as the start date; OpenAI published no changelog entry for the change, and the exact switch date between 2026-11-20 and 2026-12-14 was not observed. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. 12h cache write 12.50 not modeled (no schema field). Fast, Ultrafast, Batch and Flex rates are not modeled.',
+      outputPer1M: 30,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-5.6-terra': {
       cacheReadPer1M: 0.2,
@@ -564,7 +602,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 1.25x input.',
       outputPer1M: 12,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6-astra': {
       cacheReadPer1M: 1,
@@ -579,7 +617,21 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache rates and 1.5x output for the FULL request (not just the excess). No schema field exists for long-context cache write; if a doubled write rate matters downstream, it would be $25.00/MTok by the same 2x rule — not modeled here. OpenAI deprecations page (2026-11-19): no deprecation or shutdown notice for this model. Rates re-confirmed against the pricing page 2026-11-19.',
       outputPer1M: 50,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6-astra',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
+    },
+    'gpt-6-astra-law': {
+      cacheReadPer1M: 1,
+      hasInvisibleReasoningTokens: true,
+      inputPer1M: 10,
+      longContextCacheReadPer1M: 2,
+      longContextInputPer1M: 20,
+      longContextOutputPer1M: 75,
+      longContextThreshold: 272000,
+      notes:
+        "Legal model configuration; rates from the pricing page's Specialized Models table, no cache write listed. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Promotional pricing available at least through 2026-12-31; no post-promo rate is published. effective_from is the date first recorded, not the release date.",
+      outputPer1M: 50,
+      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6-cyber': {
       cacheReadPer1M: 2,
@@ -594,7 +646,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Specialized model, requires Daybreak Red access and approval. No promotional pricing listed. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. 12h cache write 50.00 (short context); the page lists no long-context cache write. Context 1,050,000 (922K max input) / 128K max output. Fast, Ultrafast and Background multipliers not modeled.',
       outputPer1M: 100,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6-cyber',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6-luna': {
       cacheReadPer1M: 0.01,
@@ -609,7 +661,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Budget tier of GPT-6. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 1.25x input. Long-context cache-write (2x) is not modeled (no schema field), same as gpt-6-astra. OpenAI deprecations page (2026-11-19): no deprecation or shutdown notice for this model. Rates re-confirmed against the pricing page 2026-11-19.',
       outputPer1M: 0.5,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6-luna',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6-rosalind': {
       cacheReadPer1M: 1,
@@ -624,7 +676,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         "Specialized (Trusted Access / configuration) model. No model page exists (404 on 2026-11-19); every rate is from the pricing page's Specialized Models table. Promotional pricing available at least through 2026-12-31; the page does not list the post-promo rate. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. 12h cache write 25.00 (short context). Long-context cache write not modeled; Fast, Ultrafast and Background multipliers not modeled. Context window not stated on any page read.",
       outputPer1M: 50,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6-sol': {
       cacheReadPer1M: 0.2,
@@ -639,7 +691,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 1.25x input. Long-context cache-write (2x) is not modeled (no schema field), same as gpt-6-astra. Superseded by gpt-6.1-sol (OpenAI model page, 2026-10-05); same input/output, half the cache-read rate. OpenAI deprecations page (2026-11-19): no deprecation or shutdown notice for this model. Rates re-confirmed against the pricing page 2026-11-19.',
       outputPer1M: 10,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6-sol',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6.1-sol': {
       cacheReadPer1M: 0.1,
@@ -654,7 +706,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Cache reads at 0.05x input (half of gpt-6-sol). Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. OpenAI deprecations page (2026-11-19): no deprecation or shutdown notice for this model. Rates re-confirmed against the pricing page 2026-11-19.',
       outputPer1M: 10,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6.1-sol',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6.1-terra': {
       cacheReadPer1M: 0.05,
@@ -669,7 +721,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Released 2026-10-26 (OpenAI changelog). Context 1,050,000 (922K max input) / 128K max output, cutoff 2026-06-01. Reasoning tokens billed as output. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 1.25x input (30-minute tier); long-context cache-write (2x) not modeled. OpenAI deprecations page (2026-11-19): no deprecation or shutdown notice for this model. Rates re-confirmed against the pricing page 2026-11-19.',
       outputPer1M: 5,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6.1-terra',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6.2-astra': {
       cacheReadPer1M: 0.4,
@@ -684,7 +736,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. 12h cache write 20.00 (short context). Context 1,050,000 (922K max input) / 128K max output. 12h cache write is 2x the 30-minute rate (short context) and is not modeled (no schema field). Long-context cache write not modeled. Fast, Ultrafast and Background multipliers are not modeled. Ultrafast is 3x Standard through 2027-02-28, then 6x from 2027-03-01; Fast is 2x; Background 30% (2h) / 40% (8h) below Standard.',
       outputPer1M: 40,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6.2-astra-law': {
       cacheReadPer1M: 0.4,
@@ -699,7 +751,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         "Specialized (Trusted Access / configuration) model. No model page exists (404 on 2026-11-19); every rate is from the pricing page's Specialized Models table. Promotional pricing available at least through 2026-12-31; the page does not list the post-promo rate. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. 12h cache write 20.00 (short context). Long-context cache write not modeled; Fast, Ultrafast and Background multipliers not modeled. Context window not stated on any page read.",
       outputPer1M: 40,
       sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
     },
     'gpt-6.2-sol': {
       cacheReadPer1M: 0.1,
@@ -714,7 +766,42 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. 12h cache write 5.00 (short context). Context 1,050,000 (922K max input) / 128K max output. 12h cache write is 2x the 30-minute rate (short context) and is not modeled (no schema field). Long-context cache write not modeled. Fast, Ultrafast and Background multipliers are not modeled. Ultrafast is 3x Standard through 2027-02-28, then 6x from 2027-03-01; Fast is 2x; Background 30% (2h) / 40% (8h) below Standard.',
       outputPer1M: 10,
       sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6.2-sol',
-      verifiedAt: '2026-11-19',
+      verifiedAt: '2026-12-14',
+    },
+    'gpt-6.3-astra': {
+      cacheReadPer1M: 0.4,
+      cacheWritePer1M: 10,
+      hasInvisibleReasoningTokens: true,
+      inputPer1M: 8,
+      longContextCacheReadPer1M: 0.8,
+      longContextInputPer1M: 16,
+      longContextOutputPer1M: 60,
+      longContextThreshold: 272000,
+      notes:
+        'Released 2026-12-11. Prompts over 272K input tokens bill at 2x input/cache and 1.5x output for the FULL request. Cache write 10.00 (30m); 12h cache write 20.00 and long-context cache writes (20.00 / 40.00) not modeled (no schema field). 922K max input. Fast, Ultrafast, Batch and Flex rates are not modeled.',
+      outputPer1M: 40,
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+      verifiedAt: '2026-12-14',
+    },
+    'gpt-rosalind-discovery': {
+      cacheReadPer1M: 0.5,
+      hasInvisibleReasoningTokens: true,
+      inputPer1M: 5,
+      notes:
+        "Specialized Life Sciences (Rosalind trusted access) model; rates from the pricing page's Specialized Models table. No long-context tier or cache write listed. Promotional pricing available at least through 2026-12-31; no post-promo rate is published. effective_from is the date first recorded, not the release date.",
+      outputPer1M: 25,
+      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+      verifiedAt: '2026-12-14',
+    },
+    'gpt-rosalind-research': {
+      cacheReadPer1M: 0.5,
+      hasInvisibleReasoningTokens: true,
+      inputPer1M: 5,
+      notes:
+        "Specialized Life Sciences (Rosalind trusted access) model; rates from the pricing page's Specialized Models table. No long-context tier or cache write listed. Promotional pricing available at least through 2026-12-31; no post-promo rate is published. effective_from is the date first recorded, not the release date.",
+      outputPer1M: 25,
+      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+      verifiedAt: '2026-12-14',
     },
     o1: {
       cacheReadPer1M: 7.5,
@@ -729,22 +816,22 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
     'o1-mini': {
       cacheReadPer1M: 0.55,
       hasInvisibleReasoningTokens: true,
-      inputPer1M: 0.55,
+      inputPer1M: 1.1,
       notes:
-        'SHUT DOWN 2025-10-27 (OpenAI deprecations page; replacement o4-mini, itself shut down 2026-10-23). No longer on the OpenAI pricing page - rate UNVERIFIED, retained for historical cost calculation only.',
-      outputPer1M: 2.2,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-05-18',
+        'SHUT DOWN 2025-10-27 (OpenAI deprecations page). Rate from the OpenAI model page (Status: Shut down): 1.10 / 4.40 / 0.55 cached. Retained for historical cost calculation only.',
+      outputPer1M: 4.4,
+      sourceUrl: 'https://developers.openai.com/api/docs/models/o1-mini',
+      verifiedAt: '2026-12-14',
     },
     o3: {
       cacheReadPer1M: 0.5,
       hasInvisibleReasoningTokens: true,
       inputPer1M: 2,
       notes:
-        'Scheduled shutdown 2026-12-11 (OpenAI deprecations page) - replacement gpt-6.1-sol. Price re-confirmed 2026-11-14: 2.00/0.50/8.00.',
+        'SHUT DOWN 2026-12-11 (OpenAI model page status; replacement gpt-6.2-sol per the deprecations page). Rate retained for historical cost calculations only.',
       outputPer1M: 8,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/o3',
+      verifiedAt: '2026-12-14',
     },
     'o3-mini': {
       cacheReadPer1M: 0.55,
@@ -760,10 +847,10 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       hasInvisibleReasoningTokens: true,
       inputPer1M: 20,
       notes:
-        'Scheduled shutdown 2026-12-11 (OpenAI deprecations page) - replacement gpt-6.1-sol (reasoning.mode: pro).',
+        'SHUT DOWN 2026-12-11 (OpenAI model page status; replacement gpt-6.2-sol per the deprecations page). Rate retained for historical cost calculations only.',
       outputPer1M: 80,
-      sourceUrl: 'https://developers.openai.com/api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://developers.openai.com/api/docs/models/o3-pro',
+      verifiedAt: '2026-12-14',
     },
     'o4-mini': {
       cacheReadPer1M: 0.275,
@@ -780,12 +867,13 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
   gemini: {
     'gemini-2.5-flash': {
       cacheReadPer1M: 0.03,
+      deprecatedAliasFor: 'gemini-3.5-flash-lite',
       inputPer1M: 0.3,
       notes:
-        'Google deprecations page (2026-11-14): shutdown 2026-12-01. API requests auto-route to gemini-3.5-flash-lite from that date and are billed at Gemini 3.5 Flash-Lite rates (same 0.30/2.50 as this row). Vertex AI (separate surface) listed discontinuation 2026-10-20. Access limited to previously active users.',
+        'Shut down 2026-12-01. Google deprecations page: API requests auto-route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates (0.30 / 2.50 / 0.03, the same as this row before the shutdown).',
       outputPer1M: 2.5,
-      sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+      verifiedAt: '2026-12-14',
     },
     'gemini-2.5-flash-lite': {
       cacheReadPer1M: 0.01,
@@ -794,20 +882,21 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Gemini API (ai.google.dev deprecations page, 2026-10-05): no shutdown date announced; access limited to previously active users, new projects should use 3.5 Flash-Lite or 3.8 Flash. Vertex AI (separate surface) lists discontinuation 2026-10-20.',
       outputPer1M: 0.4,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-2.5-pro': {
-      cacheReadPer1M: 0.125,
-      inputPer1M: 1.25,
-      longContextCacheReadPer1M: 0.25,
-      longContextInputPer1M: 2.5,
-      longContextOutputPer1M: 15,
+      cacheReadPer1M: 0.075,
+      deprecatedAliasFor: 'gemini-3.8-flash',
+      inputPer1M: 0.75,
+      longContextCacheReadPer1M: 0.075,
+      longContextInputPer1M: 0.75,
+      longContextOutputPer1M: 3.75,
       longContextThreshold: 200000,
       notes:
-        'Google deprecations page (2026-11-14): shutdown 2026-12-01. API requests auto-route to gemini-3.8-flash from that date and are billed at Gemini 3.8 Flash rates. Table rate applies only until then. No longer selectable in AI Studio; access limited to previously active users.',
-      outputPer1M: 10,
-      sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+        'Shut down 2026-12-01. Google deprecations page: API requests auto-route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates, so this row carries the 3.8 Flash rates (0.75 / 3.75 / 0.075) from 2026-12-01; earlier usage is priced by the earlier row (1.25 / 10, 2.50 / 15 above 200K). No long-context tier applies any more: the longContext* fields equal the base rates because the CLI cannot clear a field. Gemini 3.8 Flash introductory pricing ends 2026-12-31; from 2027-01-01 it is 1.50 / 7.50 / 0.15 and this row needs the same change.',
+      outputPer1M: 3.75,
+      sourceUrl: 'https://ai.google.dev/gemini-api/docs/deprecations',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3-flash-preview': {
       cacheReadPer1M: 0.05,
@@ -815,7 +904,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       notes: 'Legacy preview; superseded by gemini-3.6-flash. No shutdown date announced.',
       outputPer1M: 3,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3.1-flash-lite': {
       cacheReadPer1M: 0.025,
@@ -824,7 +913,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Scheduled shutdown 2027-05-07 (Google deprecations page) - replacement gemini-3.5-flash-lite.',
       outputPer1M: 1.5,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3.1-pro-preview': {
       cacheReadPer1M: 0.2,
@@ -835,7 +924,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       longContextThreshold: 200000,
       outputPer1M: 12,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3.1-pro-preview-customtools': {
       cacheReadPer1M: 0.2,
@@ -848,7 +937,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Same pricing as gemini-3.1-pro-preview (listed under one heading on the pricing page). Custom-tools variant.',
       outputPer1M: 12,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3.5-flash': {
       cacheReadPer1M: 0.075,
@@ -864,7 +953,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       inputPer1M: 0.3,
       outputPer1M: 2.5,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3.6-flash': {
       cacheReadPer1M: 0.075,
@@ -873,7 +962,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Introductory pricing through 2026-12-31; standard pricing from 2027-01-01 is 1.50/7.50 input/output, cacheRead 0.15. Do not flag the January change as drift.',
       outputPer1M: 3.75,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-3.7-flash': {
       cacheReadPer1M: 0.075,
@@ -891,25 +980,25 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Introductory pricing through 2026-12-31; standard pricing from 2027-01-01 is 1.50/7.50 input/output, cacheRead 0.15. Do not flag the January change as drift.',
       outputPer1M: 3.75,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-4-argon': {
-      cacheReadPer1M: 0.1,
-      inputPer1M: 2,
+      cacheReadPer1M: 0.2,
+      inputPer1M: 4,
       notes:
-        'Time-boxed introductory price: $2.00 in / $10.00 out / $0.10 cache read through 2026-11-30. Price steps up to $4.00 / $20.00 / $0.20 on 2026-12-01 - needs a repricing PR then. 1M context window. Implicit caching only. No >200k tier listed. Not available on the free tier. Do not flag the step-up as drift before 2026-12-01.',
-      outputPer1M: 10,
+        'Deprecated. Standard price $4.00 in / $20.00 out / $0.20 cache read since 2026-12-01 (introductory $2.00 / $10.00 / $0.10 ended 2026-11-30). Google: from 2026-12-15 no longer selectable in AI Studio; API requests auto-route to gemini-4-carbon at Gemini 4 Carbon rates (the same rates as this row). 1M context window. Implicit caching only. Not on the free tier.',
+      outputPer1M: 20,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'gemini-4-carbon': {
-      cacheReadPer1M: 0.1,
-      inputPer1M: 2,
+      cacheReadPer1M: 0.2,
+      inputPer1M: 4,
       notes:
-        'GA 2026-11-10 (changelog). Time-boxed introductory price: $2.00 in / $10.00 out / $0.10 cache read through 2026-11-30. Steps up to $4.00 / $20.00 / $0.20 on 2026-12-01 - needs a repricing PR then (same step-up as gemini-4-argon). 1M context window. Implicit caching only. No >200k tier listed. Do not flag the step-up as drift before 2026-12-01.',
-      outputPer1M: 10,
+        'GA 2026-11-10 (changelog). Standard price $4.00 in / $20.00 out / $0.20 cache read since 2026-12-01 (introductory $2.00 / $10.00 / $0.10 ended 2026-11-30). 1M context window. Implicit caching only. No >200k tier listed. Not on the free tier. Google: from 2027-01-12 cache writes on all Gemini 4 models cost 1.25x base input (not modeled; read price unchanged).',
+      outputPer1M: 20,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
     },
     'gemini-4-hydrogen': {
       cacheReadPer1M: 0.075,
@@ -918,7 +1007,16 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'GA 2026-11-12 (changelog). Standard price, no step-up listed. 1M context window. Positioned for everyday coding and agentic workflows. No >200k tier listed. Available on the free tier.',
       outputPer1M: 7.5,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
+    },
+    'gemini-4-neon': {
+      cacheReadPer1M: 0.15,
+      inputPer1M: 3,
+      notes:
+        'Released 2026-11-18; no shutdown date announced. 1M context window. Implicit caching only. No >200k tier listed. Not on the free tier. Google: from 2027-01-12 cache writes on all Gemini 4 models cost 1.25x base input (not modeled).',
+      outputPer1M: 15,
+      sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+      verifiedAt: '2026-12-14',
     },
     'gemini-robotics-er-2-preview': {
       cacheReadPer1M: 0.1,
@@ -927,7 +1025,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Preview. Introductory pricing through 2026-12-31; from 2027-01-01 $2.00 in / $10.00 out / $0.20 cache read. Robotics embodied-reasoning model with text output; add only if a fleet consumer uses it.',
       outputPer1M: 5,
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
   },
 
@@ -937,7 +1035,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       deprecatedAliasFor: 'deepseek-flash',
       inputPer1M: 0.14,
       notes:
-        'Fully retired 2026-07-24 - this ID no longer routes anywhere, API calls error. Not a live alias despite deprecatedAliasFor; migrate any remaining callers to deepseek-flash directly.',
+        "Discontinued 2026-07-24 (DeepSeek changelog entry of 2026-04-24: 'will be discontinued in three months'). No longer on the pricing page; DeepSeek's pages do not say whether calls now error or route elsewhere, so treat the ID as dead and migrate any remaining callers to deepseek-flash. Not a live alias despite deprecatedAliasFor. Rate retained for historical cost calculations only.",
       outputPer1M: 0.28,
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
       verifiedAt: '2026-10-05',
@@ -949,14 +1047,14 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'DeepSeek-V4.1-Flash. Off-peak baseline rate. Peak (01:00-04:00 and 06:00-10:00 UTC, Monday-Friday excluding Chinese public holidays) is 2x: 0.30/1.20/cache 0.006. computeCost() does not model time-of-day pricing. Legacy name deepseek-v4-flash is served by this model and billed at this price.',
       outputPer1M: 0.6,
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'deepseek-reasoner': {
       cacheReadPer1M: 0.0028,
       deprecatedAliasFor: 'deepseek-flash',
       inputPer1M: 0.14,
       notes:
-        'Fully retired 2026-07-24 - this ID no longer routes anywhere, API calls error. Not a live alias despite deprecatedAliasFor; migrate any remaining callers to deepseek-flash directly.',
+        "Discontinued 2026-07-24 (DeepSeek changelog entry of 2026-04-24: 'will be discontinued in three months'). No longer on the pricing page; DeepSeek's pages do not say whether calls now error or route elsewhere, so treat the ID as dead and migrate any remaining callers to deepseek-flash. Not a live alias despite deprecatedAliasFor. Rate retained for historical cost calculations only.",
       outputPer1M: 0.28,
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
       verifiedAt: '2026-10-05',
@@ -969,7 +1067,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Legacy name: the model is retired, requests are served by DeepSeek-V4.1-Flash (deepseek-flash) and billed at the Flash price (off-peak baseline). Peak (01:00-04:00 and 06:00-10:00 UTC, Monday-Friday excluding Chinese public holidays) is 2x. computeCost() does not model time-of-day pricing. Migrate callers to deepseek-flash.',
       outputPer1M: 0.6,
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
     'deepseek-v4-pro': {
       cacheReadPer1M: 0.022,
@@ -978,7 +1076,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         'Off-peak baseline rate. Peak (01:00-04:00 and 06:00-10:00 UTC, Monday-Friday excluding Chinese public holidays) is 2x: 1.32/3.96/cache 0.044. computeCost() does not model time-of-day pricing.',
       outputPer1M: 1.98,
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
-      verifiedAt: '2026-11-02',
+      verifiedAt: '2026-12-14',
     },
   },
 
@@ -991,7 +1089,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       outputPer1M: 2.5,
       partialCostCoverage: true,
       sourceUrl: 'https://docs.perplexity.ai/docs/agent-api/models',
-      verifiedAt: '2026-11-14',
+      verifiedAt: '2026-12-14',
     },
     'sonar-deep-research': {
       inputPer1M: 2,
@@ -1177,6 +1275,7 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
       longContextInputPer1M: 2,
       longContextOutputPer1M: 4,
       longContextThreshold: 200000,
+      notes: 'Retired (price book status, effective 2026-11-19).',
       outputPer1M: 2,
       serverToolFees: {
         codeInterpreterCalls: 0.005,
@@ -1188,8 +1287,8 @@ export const DEFAULT_PRICING_TABLE: PricingTable = {
         xSearchCalls: 0,
         xUsersFetched: 0.01,
       },
-      sourceUrl: 'https://docs.x.ai/developers/models/grok-build-0.1',
-      verifiedAt: '2026-11-02',
+      sourceUrl: 'https://docs.x.ai/developers/release-notes',
+      verifiedAt: '2026-12-14',
     },
   },
 };
