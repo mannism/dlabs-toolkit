@@ -39,7 +39,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "msw": "^3.0.10",
+    "msw": "^3.0.11",
     "tsup": "^9.0.0",
     "vitest": "^5.1.2"
   },
