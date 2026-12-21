@@ -237,8 +237,8 @@ importers:
         specifier: workspace:*
         version: link:../notifier-core
       '@slack/types':
-        specifier: ^3.3.1
-        version: 3.3.1
+        specifier: ^3.5.0
+        version: 3.5.0
       '@slack/web-api':
         specifier: ^8.7.0
         version: 8.7.0
@@ -1007,8 +1007,8 @@ packages:
     resolution: {integrity: sha512-VGXhmmgsAo9shdQYh4tFDndd+7nsgp0Y5h0UPDaUp8K359pBasI6YdkMqFW3mCOxLQkq09qj7o7cq6f3DuXcJQ==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
-  '@slack/types@3.3.1':
-    resolution: {integrity: sha512-F4JJd1SY5Nro1O6O4izMrBv0/IOpr+a8GGewr23tnP8zO1t9mWFLBjpNPv6nxuxhhw4JVRM9CPltBnLkZj7Ucw==}
+  '@slack/types@3.5.0':
+    resolution: {integrity: sha512-Lrv9kU0D32U6H786tZv1kEEQNHPmcuztPUM6KsFHKdfVT7mLsUIrLYZ2DPk5DuYRLJfWe93jVoCGWO8EyP6U9Q==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
   '@slack/web-api@8.7.0':
@@ -2862,12 +2862,12 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  '@slack/types@3.3.1': {}
+  '@slack/types@3.5.0': {}
 
   '@slack/web-api@8.7.0':
     dependencies:
       '@slack/logger': 5.0.0
-      '@slack/types': 3.3.1
+      '@slack/types': 3.5.0
       '@types/node': 26.6.12
       '@types/retry': 0.12.5
       eventemitter3: 5.0.4
