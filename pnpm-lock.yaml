@@ -147,8 +147,8 @@ importers:
   packages/notion:
     dependencies:
       '@notionhq/client':
-        specifier: ^5.35.0
-        version: 5.35.0
+        specifier: ^5.35.2
+        version: 5.35.2
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -757,8 +757,8 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@notionhq/client@5.35.0':
-    resolution: {integrity: sha512-9Kna/zbrN6F3cL7+JNd22klVvnmZMFnQj2qN1MgWVs8cIwVDN04cU4lrbknsTevYMcBCotEQ1mK3xJYPIXdaDw==}
+  '@notionhq/client@5.35.2':
+    resolution: {integrity: sha512-XMAfUEN6u7f2do0cGiychw7Eo5N883Gr8rpnegBIiuORvQV27O9Rm2Y3T0sv7g/qVZd6V1jWD9QDqgcLZqaMZw==}
     engines: {node: '>=22'}
 
   '@open-draft/until@3.0.1':
@@ -2718,7 +2718,7 @@ snapshots:
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
-  '@notionhq/client@5.35.0': {}
+  '@notionhq/client@5.35.2': {}
 
   '@open-draft/until@3.0.1': {}
 
